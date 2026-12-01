@@ -44,7 +44,7 @@ h3 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.12; letter-spac
 .prose { max-width: 62ch; }
 h1, h2, h3, .lede, .cap { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-.plate .stat, .when, .meta, .nums b, .facts b { font-variant-numeric: tabular-nums; }
+.when, .meta { font-variant-numeric: tabular-nums; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--ink); color: var(--card-ink); padding: 8px 12px; font: 12px var(--mono); text-transform: uppercase; text-decoration: none; }
 .skip:focus { top: 8px; }
