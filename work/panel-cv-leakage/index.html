@@ -5,39 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel CV & Data Leakage · Zachary Kaplan</title>
 <meta name="description" content="I found a popular cross validation splitter training models on future data.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Panel CV & Data Leakage · Zachary Kaplan">
+<meta property="og:description" content="I found a popular cross validation splitter training models on future data.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">Data &amp; Research · 2025</p>
-  <h1 class="page">Panel CV &amp; Data Leakage</h1>
-  <p class="lede prose" style="margin-top:.6em">I found a popular cross validation splitter training models on future data.</p>
-  <div class="links"><a class="btn" href="https://github.com/zkaplan1103/panel-cv-leakage">GitHub ↗</a><a class="btn" href="https://github.com/zkaplan1103/panel-cv-leakage/blob/main/paper/panel-cv-strategies-paper.pdf">Paper ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">Data &amp; Research · 2025</p>
+  <div class="head-r"><h1 class="page">Panel CV &amp; Data Leakage</h1><p class="lede prose">I found a popular cross validation splitter training models on future data.</p><div class="links"><a class="btn" href="https://github.com/zkaplan1103/panel-cv-leakage">GitHub ↗</a><a class="btn" href="https://github.com/zkaplan1103/panel-cv-leakage/blob/main/paper/panel-cv-strategies-paper.pdf">Paper ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The question</p><p class="lede prose">For my Econ 167 final I wanted to see how much the choice of cross validation changes results on panel data. The data was daily box office numbers for 3,400 movies from 1999 to 2020.</p></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">What I found</p><div class="prose muted"><p>The community GroupTimeSeriesSplit sorts groups by where they first show up in the data, not by date. If the data isn't already sorted by date, it trains on the future and still reports a good score.</p><p>I caught it because I checked every fold. One fold trained on data through 2020 and tested on 2006.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The fix</p><div class="prose muted"><p>I wrote a version that takes the dates directly and sorts by them. I also wrote a checker that tests any splitter for both kinds of leakage.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Results</p><div><div class="tablewrap"><table><thead><tr><th scope="col">CV strategy</th><th scope="col">What leaks</th><th scope="col">XGBoost MSE</th></tr></thead><tbody><tr><td>KFold</td><td>Same movie and future dates</td><td>0.824</td></tr><tr><td>GroupKFold</td><td>Future dates</td><td>0.748</td></tr><tr><td>GroupTimeSeriesSplit</td><td>Some future dates</td><td>0.798</td></tr><tr><td>My fixed splitter</td><td>Nothing</td><td>0.775</td></tr></tbody></table></div><p class="muted prose" style="margin-top:20px">The leaky splits looked more stable than they should. Once both leaks are closed the error rises and varies more between folds. That number is less flattering, but it's the honest one to use for a forecast.</p></div></section>
-<section class="sec reveal"><p class="eyebrow">The data</p><div class="nums"><div><b>254,062</b><span>rows</span></div><div><b>3,400</b><span>movies</span></div><div><b>3</b><span>models</span></div><div><b>4</b><span>CV strategies</span></div></div></section>
+<section class="sec grid g-side reveal"><p class="eyebrow">The data</p><div class="nums"><div><b>254,062</b><span>rows</span></div><div><b>3,400</b><span>movies</span></div><div><b>3</b><span>models</span></div><div><b>4</b><span>CV strategies</span></div></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div><ul class="tags quiet-tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li><li>Jupyter</li></ul></div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card blue reveal" href="/work/grant-navigator/"><span class="feature"><span class="meta">← Previous</span></span><h3>Grant Navigator</h3></a>
-  <a class="card next sage reveal" href="/work/air-labs-gtm/"><span class="feature"><span class="meta">Next →</span></span><h3>Air Labs GTM Pipeline</h3></a>
+  <a class="reveal" href="/work/grant-navigator/"><span class="meta">← Previous</span><h3>Grant Navigator</h3></a>
+  <a class="next reveal" href="/work/air-labs-gtm/"><span class="meta">Next →</span><h3>Air Labs GTM Pipeline</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

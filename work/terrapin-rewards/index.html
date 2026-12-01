@@ -5,37 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terrapin Rewards · Zachary Kaplan</title>
 <meta name="description" content="A loyalty platform I built for a group of local businesses.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Terrapin Rewards · Zachary Kaplan">
+<meta property="og:description" content="A loyalty platform I built for a group of local businesses.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">Apps &amp; Full Stack · 2025</p>
-  <h1 class="page">Terrapin Rewards</h1>
-  <p class="lede prose" style="margin-top:.6em">A loyalty platform I built for a group of local businesses.</p>
-  <div class="links"><a class="btn" href="https://terrapinrewards.netlify.app">Live site ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">Apps &amp; Full Stack · 2025</p>
+  <div class="head-r"><h1 class="page">Terrapin Rewards</h1><p class="lede prose">A loyalty platform I built for a group of local businesses.</p><div class="links"><a class="btn" href="https://terrapinrewards.netlify.app">Live site ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The job</p><p class="lede prose">I led full stack development at Terrapin Rewards from January to November 2025. The goal was one loyalty system that several local businesses could share. Customers check in with a QR code and earn points toward rewards each business sets.</p></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">What I built</p><ul class="defs"><li><b>Shared platform</b><span>One React and Supabase app that serves every business.</span></li><li><b>Data isolation</b><span>PostgreSQL row-level security so each business only sees its own customers.</span></li><li><b>Analytics</b><span>Real time dashboards on the Square API for engagement and retention.</span></li><li><b>Custom features</b><span>Built from requests that came out of regular meetings with the owners.</span></li></ul></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Notes</p><div class="prose muted"><p>This was client work, so the code is private. The live site is public.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div><ul class="tags quiet-tags"><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Square API</li></ul></div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card blush reveal" href="/work/water-polo-playbook/"><span class="feature"><span class="meta">← Previous</span></span><h3>Water Polo Playbook</h3></a>
-  <a class="card next lilac reveal" href="/work/cat-kingdom/"><span class="feature"><span class="meta">Next →</span></span><h3>Cat Kingdom</h3></a>
+  <a class="reveal" href="/work/water-polo-playbook/"><span class="meta">← Previous</span><h3>Water Polo Playbook</h3></a>
+  <a class="next reveal" href="/work/cat-kingdom/"><span class="meta">Next →</span><h3>Cat Kingdom</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

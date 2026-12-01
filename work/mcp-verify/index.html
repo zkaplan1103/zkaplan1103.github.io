@@ -5,39 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mcp-verify · Zachary Kaplan</title>
 <meta name="description" content="Checks an AI draft against a source and flags every claim the source doesn't support.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="mcp-verify · Zachary Kaplan">
+<meta property="og:description" content="Checks an AI draft against a source and flags every claim the source doesn't support.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">AI &amp; LLMs · 2026</p>
-  <h1 class="page">mcp-verify</h1>
-  <p class="lede prose" style="margin-top:.6em">Checks an AI draft against a source and flags every claim the source doesn't support.</p>
-  <div class="links"><a class="btn" href="https://github.com/zkaplan1103/mcp-verify">GitHub ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">AI &amp; LLMs · 2026</p>
+  <div class="head-r"><h1 class="page">mcp-verify</h1><p class="lede prose">Checks an AI draft against a source and flags every claim the source doesn't support.</p><div class="links"><a class="btn" href="https://github.com/zkaplan1103/mcp-verify">GitHub ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The problem</p><p class="lede prose">Language models write confident text that is sometimes wrong. If that text goes to a customer, someone has to check every claim. I wanted a checker I could trust, so I built one and measured how often it's right.</p></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">What it does</p><div class="prose muted"><p>You pass in a source of truth and a draft. It returns each claim the source doesn't back up. Every flag comes with a reason, the fact it checked, a category and a severity.</p><p>It works as a Python library or as an MCP server with one tool. As a server it can use the host's own model through MCP sampling, so it runs without an API key. A reliability mode runs the check several times and only keeps the claims most runs agree on.</p></div></section>
-<section class="sec reveal"><p class="eyebrow">Results</p><div class="nums"><div><b>97.9%</b><span>precision</span></div><div><b>99.1%</b><span>recall</span></div><div><b>98.5%</b><span>F1</span></div><div><b>106</b><span>labeled cases</span></div></div></section>
+<section class="sec grid g-side reveal"><p class="eyebrow">Results</p><div class="nums"><div><b>97.9%</b><span>precision</span></div><div><b>99.1%</b><span>recall</span></div><div><b>98.5%</b><span>F1</span></div><div><b>106</b><span>labeled cases</span></div></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The benchmark</p><ul class="defs"><li><b>106 cases</b><span>Labeled drafts across 4 domains.</span></li><li><b>Red team set</b><span>Adversarial cases written to slip past the checker.</span></li><li><b>15 types</b><span>A taxonomy of the ways a draft can be wrong.</span></li><li><b>3 runs</b><span>Scores are averaged over three runs with 95% confidence intervals.</span></li><li><b>CI gate</b><span>The suite runs on every change so accuracy can't quietly drop.</span></li></ul></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Notes</p><div class="prose muted"><p>Every miss that's left is written up in the benchmark doc along with why it happened.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div><ul class="tags quiet-tags"><li>Python</li><li>Claude API</li><li>MCP</li><li>pytest</li><li>GitHub Actions</li></ul></div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card lilac reveal" href="/work/space-race/"><span class="feature"><span class="meta">← Previous</span></span><h3>Space Race</h3></a>
-  <a class="card next blue reveal" href="/work/bizbrief/"><span class="feature"><span class="meta">Next →</span></span><h3>BizBrief</h3></a>
+  <a class="reveal" href="/work/space-race/"><span class="meta">← Previous</span><h3>Space Race</h3></a>
+  <a class="next reveal" href="/work/bizbrief/"><span class="meta">Next →</span><h3>BizBrief</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

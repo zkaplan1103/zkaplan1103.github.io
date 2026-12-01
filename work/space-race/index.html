@@ -5,23 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Space Race · Zachary Kaplan</title>
 <meta name="description" content="A 2D platformer where the world rotates around you.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Space Race · Zachary Kaplan">
+<meta property="og:description" content="A 2D platformer where the world rotates around you.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">Games · 2024</p>
-  <h1 class="page">Space Race</h1>
-  <p class="lede prose" style="margin-top:.6em">A 2D platformer where the world rotates around you.</p>
-  <div class="links"><a class="btn" href="https://zkaplan1103.itch.io/space-race">Play on itch.io ↗</a><a class="btn" href="https://github.com/GAMEDEVMIDTERM01/GameDevFinal">GitHub ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">Games · 2024</p>
+  <div class="head-r"><h1 class="page">Space Race</h1><p class="lede prose">A 2D platformer where the world rotates around you.</p><div class="links"><a class="btn" href="https://zkaplan1103.itch.io/space-race">Play on itch.io ↗</a><a class="btn" href="https://github.com/GAMEDEVMIDTERM01/GameDevFinal">GitHub ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">About the game</p><p class="lede prose">I made it with a teammate as our game development final at DIS. When you hit certain points the whole level turns, so a wall can become the floor.</p></section>
 <section class="sec reveal"><img class="shot" src="/img/space-race.png" alt="Space Race title screen with a rover and a dotted path to a planet" loading="lazy"></section>
@@ -29,14 +33,12 @@
 <section class="sec grid g-side reveal"><p class="eyebrow">Making it</p><div class="prose muted"><p>We wrote it in C# in Unity. I rebuilt it for WebGL in 2026 so it plays in the browser. The source is on GitHub.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div><ul class="tags quiet-tags"><li>Unity</li><li>C#</li><li>WebGL</li></ul></div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card lilac reveal" href="/work/cat-kingdom/"><span class="feature"><span class="meta">← Previous</span></span><h3>Cat Kingdom</h3></a>
-  <a class="card next blue reveal" href="/work/mcp-verify/"><span class="feature"><span class="meta">Next →</span></span><h3>mcp-verify</h3></a>
+  <a class="reveal" href="/work/cat-kingdom/"><span class="meta">← Previous</span><h3>Cat Kingdom</h3></a>
+  <a class="next reveal" href="/work/mcp-verify/"><span class="meta">Next →</span><h3>mcp-verify</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

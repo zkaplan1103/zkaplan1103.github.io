@@ -5,39 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Air Labs GTM Pipeline · Zachary Kaplan</title>
 <meta name="description" content="Cleans, enriches and scores a messy list of inbound leads for Salesforce.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Air Labs GTM Pipeline · Zachary Kaplan">
+<meta property="og:description" content="Cleans, enriches and scores a messy list of inbound leads for Salesforce.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">Data &amp; Research · 2026</p>
-  <h1 class="page">Air Labs GTM Pipeline</h1>
-  <p class="lede prose" style="margin-top:.6em">Cleans, enriches and scores a messy list of inbound leads for Salesforce.</p>
-  <div class="links"><a class="btn" href="https://github.com/zkaplan1103/AIR_LABS_GTM_CASE-STUDY">GitHub ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">Data &amp; Research · 2026</p>
+  <div class="head-r"><h1 class="page">Air Labs GTM Pipeline</h1><p class="lede prose">Cleans, enriches and scores a messy list of inbound leads for Salesforce.</p><div class="links"><a class="btn" href="https://github.com/zkaplan1103/AIR_LABS_GTM_CASE-STUDY">GitHub ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The brief</p><p class="lede prose">This started as a take-home for a GTM engineering role at Air. The task was to turn a messy CSV of inbound leads into something sales could use. I built the pipeline and wrote a case study on how it would run in production.</p></section>
-<section class="sec"><p class="eyebrow reveal">The pipeline</p><div class="grid g5"><div class="step reveal"><span class="n">01</span><b>Ingest</b><p>Parse the CSV and check every row against a Zod schema.</p></div><div class="step reveal"><span class="n">02</span><b>Normalize</b><p>Clean emails, phones, dates and company names. Drop bad emails and remove duplicates.</p></div><div class="step reveal"><span class="n">03</span><b>Enrich</b><p>Look up each company through a mock data API with retries and a cache.</p></div><div class="step reveal"><span class="n">04</span><b>Score</b><p>26 rules in a JSON file give each lead a score and a hot, warm or cold tier.</p></div><div class="step reveal"><span class="n">05</span><b>Output</b><p>Write a Salesforce Bulk API payload and a separate list for human review.</p></div></div></section>
-<section class="sec reveal"><p class="eyebrow">The run</p><div class="nums"><div><b>100</b><span>raw leads</span></div><div><b>89</b><span>after cleaning</span></div><div><b>15</b><span>hot</span></div><div><b>43</b><span>warm</span></div></div></section>
+<section class="sec grid g-side reveal"><p class="eyebrow">The pipeline</p><div class="steps"><div class="step"><span class="n">01</span><b>Ingest</b><p>Parse the CSV and check every row against a Zod schema.</p></div><div class="step"><span class="n">02</span><b>Normalize</b><p>Clean emails, phones, dates and company names. Drop bad emails and remove duplicates.</p></div><div class="step"><span class="n">03</span><b>Enrich</b><p>Look up each company through a mock data API with retries and a cache.</p></div><div class="step"><span class="n">04</span><b>Score</b><p>26 rules in a JSON file give each lead a score and a hot, warm or cold tier.</p></div><div class="step"><span class="n">05</span><b>Output</b><p>Write a Salesforce Bulk API payload and a separate list for human review.</p></div></div></section>
+<section class="sec grid g-side reveal"><p class="eyebrow">The run</p><div class="nums"><div><b>100</b><span>raw leads</span></div><div><b>89</b><span>after cleaning</span></div><div><b>15</b><span>hot</span></div><div><b>43</b><span>warm</span></div></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The case study</p><ul class="defs"><li><b>00</b><span>Who Air is and why I picked them.</span></li><li><b>01</b><span>What the data stands for and the question it answers.</span></li><li><b>02</b><span>A simulated version of the full go to market pipeline.</span></li><li><b>03</b><span>What the run showed and what follows from it.</span></li><li><b>04</b><span>What it would take to run this in production.</span></li></ul></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Notes</p><div class="prose muted"><p>Scoring rules live in JSON so sales ops can change them without touching code. Six checks run at the end and stop the job if any lead goes missing.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div><ul class="tags quiet-tags"><li>TypeScript</li><li>Node</li><li>Zod</li><li>Vitest</li><li>Salesforce Bulk API</li></ul></div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card sage reveal" href="/work/panel-cv-leakage/"><span class="feature"><span class="meta">← Previous</span></span><h3>Panel CV &amp; Data Leakage</h3></a>
-  <a class="card next blush reveal" href="/work/water-polo-playbook/"><span class="feature"><span class="meta">Next →</span></span><h3>Water Polo Playbook</h3></a>
+  <a class="reveal" href="/work/panel-cv-leakage/"><span class="meta">← Previous</span><h3>Panel CV &amp; Data Leakage</h3></a>
+  <a class="next reveal" href="/work/water-polo-playbook/"><span class="meta">Next →</span><h3>Water Polo Playbook</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

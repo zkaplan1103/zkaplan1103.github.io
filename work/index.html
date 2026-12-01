@@ -5,110 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work · Zachary Kaplan</title>
 <meta name="description" content="Projects by Zachary Kaplan. AI systems, data research, apps and games.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Work · Zachary Kaplan">
+<meta property="og:description" content="Projects by Zachary Kaplan. AI systems, data research, apps and games.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">10 projects</p>
-  <h1 class="page">Work</h1>
-  <p class="lede muted prose" style="margin-top:.5em">Everything here is finished and linked. Pick a type or open a card for the details.</p>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">10 projects</p>
+  <div class="head-r"><h1 class="page">Work</h1><p class="lede muted prose">Everything here is finished and linked. Pick a type or open a card for the details.</p><div class="filters" role="group" aria-label="Filter projects by type"><button type="button" data-filter="all" aria-pressed="true">All <span class="count">10</span></button><button type="button" data-filter="ai" aria-pressed="false">AI &amp; LLMs <span class="count">4</span></button><button type="button" data-filter="data" aria-pressed="false">Data &amp; Research <span class="count">2</span></button><button type="button" data-filter="apps" aria-pressed="false">Apps &amp; Full Stack <span class="count">2</span></button><button type="button" data-filter="games" aria-pressed="false">Games <span class="count">2</span></button></div><p class="sr" role="status" id="fcount"></p></div>
 </section>
-<div class="filters" role="group" aria-label="Filter projects by type"><button type="button" data-filter="all" aria-pressed="true">All <span class="count">10</span></button><button type="button" data-filter="ai" aria-pressed="false">AI &amp; LLMs <span class="count">4</span></button><button type="button" data-filter="data" aria-pressed="false">Data &amp; Research <span class="count">2</span></button><button type="button" data-filter="apps" aria-pressed="false">Apps &amp; Full Stack <span class="count">2</span></button><button type="button" data-filter="games" aria-pressed="false">Games <span class="count">2</span></button></div>
-<section class="grid g2" aria-label="Projects">
-<a class="card feature blue reveal " href="/work/mcp-verify/" data-type="ai">
-  <span class="meta">01 · AI &amp; LLMs</span>
-  <h3>mcp-verify</h3>
-  <p>Benchmarked hallucination detector</p>
-  <div><div class="stat">97.9%</div><p>precision on 106 labeled cases</p></div>
-  <ul class="tags "><li>Python</li><li>Claude API</li><li>MCP</li><li>pytest</li></ul>
-  <span class="go">Read walkthrough</span>
+<section class="sec cards" aria-label="Projects">
+<a class="card cyan reveal " style="--span:7;--ar:16/10" href="/work/mcp-verify/" data-type="ai">
+  <div class="plate"><span class="meta">01 · AI &amp; LLMs</span><div><span class="stat">97.9%</span><span class="statcap">precision on 106 labeled cases</span></div></div>
+  <p class="cap"><b>mcp-verify</b> <span>Benchmarked hallucination detector</span></p>
+  <p class="cat">Python / Claude API / MCP</p>
 </a>
-<a class="card feature blue reveal " href="/work/bizbrief/" data-type="ai">
-  <span class="meta">02 · AI &amp; LLMs</span>
-  <h3>BizBrief</h3>
-  <p>Serverless review intelligence pipeline</p>
-  <div><div class="stat">72%</div><p>lower projected model spend</p></div>
-  <ul class="tags "><li>Python</li><li>Claude API</li><li>FastAPI</li><li>React</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card cyan reveal " style="--span:5;--ar:1/1" href="/work/bizbrief/" data-type="ai">
+  <div class="plate"><span class="meta">02 · AI &amp; LLMs</span><div><span class="stat">72%</span><span class="statcap">lower projected model spend</span></div></div>
+  <p class="cap"><b>BizBrief</b> <span>Serverless review intelligence pipeline</span></p>
+  <p class="cat">Python / Claude API / FastAPI</p>
 </a>
-<a class="card feature blue reveal " href="/work/policylens/" data-type="ai">
-  <span class="meta">03 · AI &amp; LLMs</span>
-  <h3>PolicyLens</h3>
-  <p>Privacy policy Q&amp;A with citations</p>
-  <div><div class="stat">2,393</div><p>clauses across 115 real policies</p></div>
-  <ul class="tags "><li>Python</li><li>Claude API</li><li>RAG</li><li>pgvector</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card cyan reveal " style="--span:5;--ar:1/1" href="/work/policylens/" data-type="ai">
+  <div class="plate"><span class="meta">03 · AI &amp; LLMs</span><div><span class="stat">2,393</span><span class="statcap">clauses across 115 real policies</span></div></div>
+  <p class="cap"><b>PolicyLens</b> <span>Privacy policy Q&amp;A with citations</span></p>
+  <p class="cat">Python / Claude API / RAG</p>
 </a>
-<a class="card feature blue reveal " href="/work/grant-navigator/" data-type="ai">
-  <span class="meta">04 · AI &amp; LLMs</span>
-  <h3>Grant Navigator</h3>
-  <p>Multi-agent grant matching</p>
-  <div><div class="stat">100%</div><p>precision and recall on 31 cases</p></div>
-  <ul class="tags "><li>Python</li><li>Claude API</li><li>FastAPI</li><li>React</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card cyan reveal " style="--span:7;--ar:16/10" href="/work/grant-navigator/" data-type="ai">
+  <div class="plate"><span class="meta">04 · AI &amp; LLMs</span><div><span class="stat">100%</span><span class="statcap">precision and recall on 31 cases</span></div></div>
+  <p class="cap"><b>Grant Navigator</b> <span>Multi-agent grant matching</span></p>
+  <p class="cat">Python / Claude API / FastAPI</p>
 </a>
-<a class="card feature sage reveal " href="/work/panel-cv-leakage/" data-type="data">
-  <span class="meta">05 · Data &amp; Research</span>
-  <h3>Panel CV &amp; Data Leakage</h3>
-  <p>Econometrics and ML research</p>
-  <div><div class="stat">254,062</div><p>rows of daily box office data</p></div>
-  <ul class="tags "><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card yellow reveal " style="--span:8;--ar:16/9" href="/work/panel-cv-leakage/" data-type="data">
+  <div class="plate"><span class="meta">05 · Data &amp; Research</span><div><span class="stat">254,062</span><span class="statcap">rows of daily box office data</span></div></div>
+  <p class="cap"><b>Panel CV &amp; Data Leakage</b> <span>Econometrics and ML research</span></p>
+  <p class="cat">Python / pandas / scikit-learn</p>
 </a>
-<a class="card feature sage reveal " href="/work/air-labs-gtm/" data-type="data">
-  <span class="meta">06 · Data &amp; Research</span>
-  <h3>Air Labs GTM Pipeline</h3>
-  <p>Lead processing case study</p>
-  <div><div class="stat">89</div><p>clean leads scored from 100 raw rows</p></div>
-  <ul class="tags "><li>TypeScript</li><li>Node</li><li>Zod</li><li>Vitest</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card yellow reveal " style="--span:4;--ar:4/5" href="/work/air-labs-gtm/" data-type="data">
+  <div class="plate"><span class="meta">06 · Data &amp; Research</span><div><span class="stat">89</span><span class="statcap">clean leads scored from 100 raw rows</span></div></div>
+  <p class="cap"><b>Air Labs GTM Pipeline</b> <span>Lead processing case study</span></p>
+  <p class="cat">TypeScript / Node / Zod</p>
 </a>
-<a class="card feature blush reveal " href="/work/water-polo-playbook/" data-type="apps">
-  <span class="meta">07 · Apps &amp; Full Stack</span>
-  <h3>Water Polo Playbook</h3>
-  <p>Coaching app for animated plays</p>
-  <div><div class="stat">3</div><p>platforms. iPad, phone and web</p></div>
-  <ul class="tags "><li>Expo</li><li>React Native</li><li>TypeScript</li><li>SVG</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card pink reveal " style="--span:5;--ar:1/1" href="/work/water-polo-playbook/" data-type="apps">
+  <div class="plate"><span class="meta">07 · Apps &amp; Full Stack</span><div><span class="stat">3</span><span class="statcap">platforms. iPad, phone and web</span></div></div>
+  <p class="cap"><b>Water Polo Playbook</b> <span>Coaching app for animated plays</span></p>
+  <p class="cat">Expo / React Native / TypeScript</p>
 </a>
-<a class="card feature blush reveal " href="/work/terrapin-rewards/" data-type="apps">
-  <span class="meta">08 · Apps &amp; Full Stack</span>
-  <h3>Terrapin Rewards</h3>
-  <p>Job. Multi-tenant loyalty platform</p>
-  <div><div class="stat">11</div><p>months leading full stack development</p></div>
-  <ul class="tags "><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li></ul>
-  <span class="go">Read walkthrough</span>
+<a class="card pink reveal " style="--span:7;--ar:16/10" href="/work/terrapin-rewards/" data-type="apps">
+  <div class="plate"><span class="meta">08 · Apps &amp; Full Stack</span><div><span class="stat">11</span><span class="statcap">months leading full stack development</span></div></div>
+  <p class="cap"><b>Terrapin Rewards</b> <span>Multi-tenant loyalty platform</span></p>
+  <p class="cat">React 19 / TypeScript / Supabase</p>
 </a>
-<a class="card feature lilac reveal " href="/work/cat-kingdom/" data-type="games">
-  <span class="meta">09 · Games</span>
-  <h3>Cat Kingdom</h3>
-  <p>2D platformer in Unity</p>
-  <div><div class="stat">4</div><p>playable cats, each with its own move</p></div>
-  <ul class="tags "><li>Unity</li><li>C#</li><li>WebGL</li></ul>
-  <span class="go">Play and read more</span>
+<a class="card violet reveal " style="--span:5;--ar:1/1" href="/work/cat-kingdom/" data-type="games">
+  <div class="plate"><span class="meta">09 · Games</span><div><span class="stat">4</span><span class="statcap">playable cats, each with its own move</span></div></div>
+  <p class="cap"><b>Cat Kingdom</b> <span>2D platformer in Unity</span></p>
+  <p class="cat">Unity / C# / WebGL</p>
 </a>
-<a class="card feature lilac reveal " href="/work/space-race/" data-type="games">
-  <span class="meta">10 · Games</span>
-  <h3>Space Race</h3>
-  <p>Gravity flipping platformer in Unity</p>
-  <div><div class="stat">10</div><p>levels with portals and a level select</p></div>
-  <ul class="tags "><li>Unity</li><li>C#</li><li>WebGL</li></ul>
-  <span class="go">Play and read more</span>
+<a class="card violet reveal " style="--span:4;--ar:4/5" href="/work/space-race/" data-type="games">
+  <div class="plate"><span class="meta">10 · Games</span><div><span class="stat">10</span><span class="statcap">levels with portals and a level select</span></div></div>
+  <p class="cap"><b>Space Race</b> <span>Gravity flipping platformer in Unity</span></p>
+  <p class="cat">Unity / C# / WebGL</p>
 </a>
 </section>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

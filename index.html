@@ -5,27 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zachary Kaplan</title>
 <meta name="description" content="Zachary Kaplan is a backend developer interested in using data to make business decisions.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Zachary Kaplan">
+<meta property="og:description" content="Zachary Kaplan is a backend developer interested in using data to make business decisions.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/">Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero stair">
-  <div style="grid-column:1/-1" class="reveal">
-    <p class="eyebrow short">Backend developer</p>
-    <h1 class="name"><span>Zachary</span><span>Kaplan</span></h1>
+<section class="hero home-hero reveal">
+  <p class="eyebrow hero-eye">Backend developer</p>
+  <h1 class="name" data-rise>Zachary Kaplan</h1>
+  <div class="hero-bio">
+    <p class="lede">I'm most interested in using data to make business decisions. I build backend systems and data pipelines, along with AI tools and full stack apps.</p>
+    <div class="links"><a class="btn" href="mailto:zkaplan1103@gmail.com">Email ↗</a><a class="btn alt" href="/cv/">CV</a></div>
   </div>
-  <div class="hero-bio reveal">
-    <p class="muted">I'm most interested in using data to make business decisions. I build backend systems and data pipelines, along with AI tools and full stack apps.</p>
-  </div>
-  <div class="hero-now reveal">
+  <div class="hero-now">
     <p class="eyebrow">Now</p>
     <p><b>Backend developer</b> at <a href="https://www.umee.social">Umee Social</a></p>
     <p><b>Assistant water polo coach</b> at The Hill School</p>
@@ -34,28 +39,22 @@
 
 <section class="sec" id="work">
   <p class="eyebrow reveal">Selected work</p>
-  <div class="stair">
-    <a class="card feature blue reveal sel-a" href="/work/mcp-verify/" data-type="ai">
-  <span class="meta">01 · AI &amp; LLMs</span>
-  <h3>mcp-verify</h3>
-  <p>Benchmarked hallucination detector</p>
-  <div><div class="stat">97.9%</div><p>precision on 106 labeled cases</p></div>
-  <ul class="tags "><li>Python</li><li>Claude API</li><li>MCP</li><li>pytest</li></ul>
-  <span class="go">Read walkthrough</span>
+  <div class="sel">
+    <a class="card cyan reveal sel-a" href="/work/mcp-verify/" data-type="ai">
+  <div class="plate"><span class="meta">01 · AI &amp; LLMs</span><div><span class="stat">97.9%</span><span class="statcap">precision on 106 labeled cases</span></div></div>
+  <p class="cap"><b>mcp-verify</b> <span>Benchmarked hallucination detector</span></p>
+  <p class="cat">Python / Claude API / MCP</p>
 </a>
-    <a class="card feature blue reveal sel-b" href="/work/bizbrief/" data-type="ai">
-  <span class="meta">02 · AI &amp; LLMs</span>
-  <h3>BizBrief</h3>
-  <p>Serverless review intelligence pipeline</p>
-  <div><div class="stat">72%</div><p>lower projected model spend</p></div>
-  <ul class="tags "><li>Python</li><li>Claude API</li><li>FastAPI</li><li>React</li></ul>
-  <span class="go">Read walkthrough</span>
+    <a class="card cyan reveal sel-b" href="/work/bizbrief/" data-type="ai">
+  <div class="plate"><span class="meta">02 · AI &amp; LLMs</span><div><span class="stat">72%</span><span class="statcap">lower projected model spend</span></div></div>
+  <p class="cap"><b>BizBrief</b> <span>Serverless review intelligence pipeline</span></p>
+  <p class="cat">Python / Claude API / FastAPI</p>
 </a>
-    <div class="sel-cta reveal"><a class="cta" href="/work/">See all 10 projects →</a></div>
+    <div class="sel-cta reveal"><a class="cta" href="/work/">See all 10 projects <span>→</span></a></div>
   </div>
 </section>
 
-<section class="sec stair about-edu reveal">
+<section class="sec about-edu reveal">
   <div class="about">
     <p class="eyebrow">About</p>
     <p class="lede">I do my best work where engineering and analytics meet.</p>
@@ -77,8 +76,7 @@
 </section>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>

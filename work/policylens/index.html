@@ -5,39 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PolicyLens · Zachary Kaplan</title>
 <meta name="description" content="Answers questions about a privacy policy and cites the exact clause it used.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="PolicyLens · Zachary Kaplan">
+<meta property="og:description" content="Answers questions about a privacy policy and cites the exact clause it used.">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v=bcce3741">
+<script src="/main.js?v=c1f63f91" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul><li><a href="/work/" aria-current=page>Work</a></li><li><a href="/cv/">CV</a></li><li><a href="mailto:zkaplan1103@gmail.com">Email</a></li></ul></nav></header>
-<main>
+<main id="main" tabindex="-1">
 
-<section class="hero reveal">
-  <p class="eyebrow short">AI &amp; LLMs · 2026</p>
-  <h1 class="page">PolicyLens</h1>
-  <p class="lede prose" style="margin-top:.6em">Answers questions about a privacy policy and cites the exact clause it used.</p>
-  <div class="links"><a class="btn" href="https://github.com/zkaplan1103/RAG_PRIVACY">GitHub ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">AI &amp; LLMs · 2026</p>
+  <div class="head-r"><h1 class="page">PolicyLens</h1><p class="lede prose">Answers questions about a privacy policy and cites the exact clause it used.</p><div class="links"><a class="btn" href="https://github.com/zkaplan1103/RAG_PRIVACY">GitHub ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">The problem</p><p class="lede prose">Nobody reads privacy policies. They're long and written by lawyers. I wanted to ask a normal question, like whether an app shares my data with advertisers, and get a short answer I could check.</p></section>
-<section class="sec"><p class="eyebrow reveal">How it works</p><div class="grid g3"><div class="step reveal"><span class="n">01</span><b>Ingest</b><p>115 real policies from the OPP-115 corpus are split into 2,393 labeled clauses.</p></div><div class="step reveal"><span class="n">02</span><b>Retrieve</b><p>The question is matched against that policy with vector and keyword search, then reranked. The top five clauses come back.</p></div><div class="step reveal"><span class="n">03</span><b>Answer</b><p>Claude answers from those five clauses only and cites each one.</p></div></div></section>
+<section class="sec grid g-side reveal"><p class="eyebrow">How it works</p><div class="steps"><div class="step"><span class="n">01</span><b>Ingest</b><p>115 real policies from the OPP-115 corpus are split into 2,393 labeled clauses.</p></div><div class="step"><span class="n">02</span><b>Retrieve</b><p>The question is matched against that policy with vector and keyword search, then reranked. The top five clauses come back.</p></div><div class="step"><span class="n">03</span><b>Answer</b><p>Claude answers from those five clauses only and cites each one.</p></div></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">When it says no</p><div class="prose muted"><p>The hardest part was getting it to admit when a policy doesn't cover something. There are two checks. If no clause scores high enough, it stops before calling the model. If the model reads the clauses and they don't support an answer, it says so instead of guessing.</p></div></section>
-<section class="sec reveal"><p class="eyebrow">Evaluation</p><div class="nums"><div><b>167</b><span>golden questions</span></div><div><b>30</b><span>of them unanswerable on purpose</span></div><div><b>0.80</b><span>faithfulness floor in CI</span></div><div><b>157</b><span>unit tests</span></div></div></section>
+<section class="sec grid g-side reveal"><p class="eyebrow">Evaluation</p><div class="nums"><div><b>167</b><span>golden questions</span></div><div><b>30</b><span>of them unanswerable on purpose</span></div><div><b>0.80</b><span>faithfulness floor in CI</span></div><div><b>157</b><span>unit tests</span></div></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Production</p><div class="prose muted"><p>The production version runs on Supabase pgvector behind API Gateway and Lambda, set up with Terraform. CI runs the eval and blocks a change if faithfulness or abstention accuracy drops below its floor.</p></div></section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div><ul class="tags quiet-tags"><li>Python</li><li>Claude API</li><li>RAG</li><li>pgvector</li><li>Supabase</li><li>Terraform</li><li>AWS Lambda</li><li>Ragas</li></ul></div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card blue reveal" href="/work/bizbrief/"><span class="feature"><span class="meta">← Previous</span></span><h3>BizBrief</h3></a>
-  <a class="card next blue reveal" href="/work/grant-navigator/"><span class="feature"><span class="meta">Next →</span></span><h3>Grant Navigator</h3></a>
+  <a class="reveal" href="/work/bizbrief/"><span class="meta">← Previous</span><h3>BizBrief</h3></a>
+  <a class="next reveal" href="/work/grant-navigator/"><span class="meta">Next →</span><h3>Grant Navigator</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 </main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:zkaplan1103@gmail.com">zkaplan1103@gmail.com</a></div></div>
   <div class="foot"><a href="https://www.linkedin.com/in/zachary-kaplan-3bb703273">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>
