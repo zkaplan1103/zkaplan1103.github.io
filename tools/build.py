@@ -1,16 +1,18 @@
 # Generator for the static site. Output is plain HTML committed to the repo.
 # Usage (from repo root): python3 tools/build.py .
 # Each project lists its own sections, so walkthroughs follow how the project actually went.
-import sys, os, re, glob
+import sys, os, re, glob, hashlib
 
 OUT = sys.argv[1]
+# ponytail: content hash in the asset URL so browsers drop stale CSS and JS after each change.
+V = {f: hashlib.md5(open(os.path.join(OUT, f), "rb").read()).hexdigest()[:8] for f in ("style.css", "main.js")}
 EMAIL = "zkaplan1103@gmail.com"
 GH = "https://github.com/zkaplan1103/"
 LI = "https://www.linkedin.com/in/zachary-kaplan-3bb703273"
 ITCH = "https://zkaplan1103.itch.io/"
 
-TYPES = {"ai": ("AI &amp; LLMs", "blue"), "data": ("Data &amp; Research", "sage"),
-         "apps": ("Apps &amp; Full Stack", "blush"), "games": ("Games", "lilac")}
+TYPES = {"ai": ("AI &amp; LLMs", "cyan"), "data": ("Data &amp; Research", "yellow"),
+         "apps": ("Apps &amp; Full Stack", "pink"), "games": ("Games", "violet")}
 
 # Section helpers. Each returns a tuple the renderer understands.
 def text(label, html, big=False): return ("text", label, html, big)
@@ -140,7 +142,7 @@ P = [
                           ("PowerPoint export", "Editable shapes with speaker notes.")]),
    text("How we use it", "We build new plays with the head coach and walk the team through them in present mode. Everything saves on the device, so there's no account to set up."),
   ]),
- dict(slug="terrapin-rewards", title="Terrapin Rewards", tag="Job. Multi-tenant loyalty platform", type="apps", year=2025,
+ dict(slug="terrapin-rewards", title="Terrapin Rewards", tag="Multi-tenant loyalty platform", type="apps", year=2025,
   claim="A loyalty platform I built for a group of local businesses.",
   stat=("11", "months leading full stack development"),
   links=[("Live site", "https://terrapinrewards.netlify.app")],
@@ -186,12 +188,17 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/style.css?v={V['style.css']}">
+<script src="/main.js?v={V['main.js']}" defer></script>
 </head>
 <body>
 """
@@ -199,13 +206,12 @@ def head(title, desc):
 def nav(cur):
     links = [("Work", "/work/"), ("CV", "/cv/"), ("Email", f"mailto:{EMAIL}")]
     lis = "".join(f'<li><a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a></li>' for n, h in links)
-    return f'<div class="wrap">\n<header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul>{lis}</ul></nav></header>\n<main>\n'
+    return f'<a class="skip" href="#main">Skip to content</a>\n<div class="wrap">\n<header class="top"><a class="logo" href="/">Zachary Kaplan</a><nav aria-label="Main"><ul>{lis}</ul></nav></header>\n<main id="main" tabindex="-1">\n'
 
 def foot():
     return f"""</main>
 <footer class="reveal">
-  <p class="eyebrow">Get in touch</p>
-  <a class="email" href="mailto:{EMAIL}">{EMAIL}</a>
+  <div class="grid g-side"><p class="eyebrow">Get in touch</p><div><a class="email" href="mailto:{EMAIL}">{EMAIL}</a></div></div>
   <div class="foot"><a href="{LI}">LinkedIn ↗</a><a href="https://github.com/zkaplan1103">GitHub ↗</a><a href="/cv/">CV</a><a href="/Zachary_Kaplan-Resume.pdf">Resume PDF</a></div>
 </footer>
 </div>
@@ -215,17 +221,19 @@ def foot():
 
 def tags(xs, cls=""): return f'<ul class="tags {cls}">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
-def card(p, i, cls=""):
+# Work index box widths out of 12 columns, sized by how big each project is. Rows pair up loosely, gaps are fine.
+SPAN = {"mcp-verify": 7, "bizbrief": 5, "policylens": 5, "grant-navigator": 7, "panel-cv-leakage": 8,
+        "air-labs-gtm": 4, "water-polo-playbook": 5, "terrapin-rewards": 7, "cat-kingdom": 5, "space-race": 4}
+AR = {4: "4/5", 5: "1/1", 7: "16/10", 8: "16/9"}
+
+def card(p, i, cls="", sized=False):
     label, color = TYPES[p["type"]]
     n, cap = p["stat"]
-    go = "Play and read more" if p["type"] == "games" else "Read walkthrough"
-    return f"""<a class="card feature {color} reveal {cls}" href="/work/{p['slug']}/" data-type="{p['type']}">
-  <span class="meta">{i:02d} · {label}</span>
-  <h3>{p['title']}</h3>
-  <p>{p['tag']}</p>
-  <div><div class="stat">{n}</div><p>{cap}</p></div>
-  {tags(p['stack'][:4])}
-  <span class="go">{go}</span>
+    st = f' style="--span:{SPAN[p["slug"]]};--ar:{AR[SPAN[p["slug"]]]}"' if sized else ""
+    return f"""<a class="card {color} reveal {cls}"{st} href="/work/{p['slug']}/" data-type="{p['type']}">
+  <div class="plate"><span class="meta">{i:02d} · {label}</span><div><span class="stat">{n}</span><span class="statcap">{cap}</span></div></div>
+  <p class="cap"><b>{p['title']}</b> <span>{p['tag']}</span></p>
+  <p class="cat">{' / '.join(p['stack'][:3])}</p>
 </a>"""
 
 def section(s):
@@ -236,11 +244,11 @@ def section(s):
         return f'<section class="sec grid g-side reveal"><p class="eyebrow">{label}</p>{body}</section>'
     if kind == "steps":
         _, label, xs = s
-        cells = "".join(f'<div class="step reveal"><span class="n">0{j+1}</span><b>{t}</b><p>{d}</p></div>' for j, (t, d) in enumerate(xs))
-        return f'<section class="sec"><p class="eyebrow reveal">{label}</p><div class="grid g{len(xs)}">{cells}</div></section>'
+        cells = "".join(f'<div class="step"><span class="n">0{j+1}</span><b>{t}</b><p>{d}</p></div>' for j, (t, d) in enumerate(xs))
+        return f'<section class="sec grid g-side reveal"><p class="eyebrow">{label}</p><div class="steps">{cells}</div></section>'
     if kind == "nums":
         _, label, xs = s
-        return f'<section class="sec reveal"><p class="eyebrow">{label}</p><div class="nums">' + "".join(f"<div><b>{n}</b><span>{c}</span></div>" for n, c in xs) + "</div></section>"
+        return f'<section class="sec grid g-side reveal"><p class="eyebrow">{label}</p><div class="nums">' + "".join(f"<div><b>{n}</b><span>{c}</span></div>" for n, c in xs) + "</div></section>"
     if kind == "table":
         _, label, hd, rows, note = s
         th = "".join(f'<th scope="col">{h}</th>' for h in hd)
@@ -264,15 +272,14 @@ def write(path, html):
 # Home. Staggered layout.
 sel = [p for p in P if p["slug"] in ("mcp-verify", "bizbrief")]
 home = head("Zachary Kaplan", "Zachary Kaplan is a backend developer interested in using data to make business decisions.") + nav("") + f"""
-<section class="hero stair">
-  <div style="grid-column:1/-1" class="reveal">
-    <p class="eyebrow short">Backend developer</p>
-    <h1 class="name"><span>Zachary</span><span>Kaplan</span></h1>
+<section class="hero home-hero reveal">
+  <p class="eyebrow hero-eye">Backend developer</p>
+  <h1 class="name" data-rise>Zachary Kaplan</h1>
+  <div class="hero-bio">
+    <p class="lede">I'm most interested in using data to make business decisions. I build backend systems and data pipelines, along with AI tools and full stack apps.</p>
+    <div class="links"><a class="btn" href="mailto:{EMAIL}">Email ↗</a><a class="btn alt" href="/cv/">CV</a></div>
   </div>
-  <div class="hero-bio reveal">
-    <p class="muted">I'm most interested in using data to make business decisions. I build backend systems and data pipelines, along with AI tools and full stack apps.</p>
-  </div>
-  <div class="hero-now reveal">
+  <div class="hero-now">
     <p class="eyebrow">Now</p>
     <p><b>Backend developer</b> at <a href="https://www.umee.social">Umee Social</a></p>
     <p><b>Assistant water polo coach</b> at The Hill School</p>
@@ -281,14 +288,14 @@ home = head("Zachary Kaplan", "Zachary Kaplan is a backend developer interested 
 
 <section class="sec" id="work">
   <p class="eyebrow reveal">Selected work</p>
-  <div class="stair">
+  <div class="sel">
     {card(sel[0], 1, "sel-a")}
     {card(sel[1], 2, "sel-b")}
-    <div class="sel-cta reveal"><a class="cta" href="/work/">See all {len(P)} projects →</a></div>
+    <div class="sel-cta reveal"><a class="cta" href="/work/">See all {len(P)} projects <span>→</span></a></div>
   </div>
 </section>
 
-<section class="sec stair about-edu reveal">
+<section class="sec about-edu reveal">
   <div class="about">
     <p class="eyebrow">About</p>
     <p class="lede">I do my best work where engineering and analytics meet.</p>
@@ -316,14 +323,12 @@ chips = '<button type="button" data-filter="all" aria-pressed="true">All <span c
     f'<button type="button" data-filter="{k}" aria-pressed="false">{lab} <span class="count">{sum(p["type"] == k for p in P)}</span></button>'
     for k, (lab, _) in TYPES.items())
 work = head("Work · Zachary Kaplan", "Projects by Zachary Kaplan. AI systems, data research, apps and games.") + nav("Work") + f"""
-<section class="hero reveal">
-  <p class="eyebrow short">{len(P)} projects</p>
-  <h1 class="page">Work</h1>
-  <p class="lede muted prose" style="margin-top:.5em">Everything here is finished and linked. Pick a type or open a card for the details.</p>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">{len(P)} projects</p>
+  <div class="head-r"><h1 class="page">Work</h1><p class="lede muted prose">Everything here is finished and linked. Pick a type or open a card for the details.</p><div class="filters" role="group" aria-label="Filter projects by type">{chips}</div><p class="sr" role="status" id="fcount"></p></div>
 </section>
-<div class="filters" role="group" aria-label="Filter projects by type">{chips}</div>
-<section class="grid g2" aria-label="Projects">
-{chr(10).join(card(p, i + 1) for i, p in enumerate(P))}
+<section class="sec cards" aria-label="Projects">
+{chr(10).join(card(p, i + 1, sized=True) for i, p in enumerate(P))}
 </section>
 """ + foot()
 write("work/index.html", work)
@@ -334,19 +339,16 @@ for i, p in enumerate(P):
     prev_p, next_p = P[i - 1], P[(i + 1) % len(P)]
     links = "".join(f'<a class="btn" href="{h}">{n} ↗</a>' for n, h in p["links"])
     page = head(f"{p['title'].replace('&amp;', '&')} · Zachary Kaplan", p["claim"]) + nav("Work") + f"""
-<section class="hero reveal">
-  <p class="eyebrow short">{label} · {p['year']}</p>
-  <h1 class="page">{p['title']}</h1>
-  <p class="lede prose" style="margin-top:.6em">{p['claim']}</p>
-  <div class="links">{links}</div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">{label} · {p['year']}</p>
+  <div class="head-r"><h1 class="page">{p['title']}</h1><p class="lede prose">{p['claim']}</p><div class="links">{links}</div></div>
 </section>
 {chr(10).join(section(s) for s in p['sections'])}
 <section class="sec grid g-side reveal"><p class="eyebrow">Built with</p><div>{tags(p['stack'], 'quiet-tags')}</div></section>
 <nav class="sec grid g2 pager" aria-label="More projects">
-  <a class="card {TYPES[prev_p['type']][1]} reveal" href="/work/{prev_p['slug']}/"><span class="feature"><span class="meta">← Previous</span></span><h3>{prev_p['title']}</h3></a>
-  <a class="card next {TYPES[next_p['type']][1]} reveal" href="/work/{next_p['slug']}/"><span class="feature"><span class="meta">Next →</span></span><h3>{next_p['title']}</h3></a>
+  <a class="reveal" href="/work/{prev_p['slug']}/"><span class="meta">← Previous</span><h3>{prev_p['title']}</h3></a>
+  <a class="next reveal" href="/work/{next_p['slug']}/"><span class="meta">Next →</span><h3>{next_p['title']}</h3></a>
 </nav>
-<div class="sec reveal"><a class="cta" href="/work/">← All work</a></div>
 """ + foot()
     write(f"work/{p['slug']}/index.html", page)
 
@@ -356,11 +358,11 @@ def role(org, url, title, dates, bullets):
     return f'<article class="role"><header><h3>{o}</h3><span class="when">{dates}</span></header><p class="title">{title}</p><ul>' + "".join(f"<li>{b}</li>" for b in bullets) + "</ul></article>"
 
 cv = head("CV · Zachary Kaplan", "CV for Zachary Kaplan, backend developer.") + nav("CV") + f"""
-<section class="hero reveal">
-  <p class="eyebrow short">Curriculum vitae</p>
-  <h1 class="page">Zachary Kaplan</h1>
-  <p class="lede muted" style="margin-top:.6em">Backend developer. Interested in work that mixes engineering and analytics.</p>
-  <div class="links no-print"><a class="btn" href="/Zachary_Kaplan-Resume.pdf" download>Download PDF ↓</a><a class="btn alt" href="mailto:{EMAIL}">Email ↗</a><a class="btn alt" href="{LI}">LinkedIn ↗</a></div>
+<section class="hero grid g-side reveal">
+  <p class="eyebrow">Curriculum vitae</p>
+  <div class="head-r"><h1 class="page">Zachary Kaplan</h1>
+  <p class="lede muted">Backend developer. Interested in work that mixes engineering and analytics.</p>
+  <div class="links no-print"><a class="btn" href="/Zachary_Kaplan-Resume.pdf" download>Download PDF ↓</a><a class="btn alt" href="mailto:{EMAIL}">Email ↗</a><a class="btn alt" href="{LI}">LinkedIn ↗</a></div></div>
 </section>
 <section class="sec grid g-side reveal"><p class="eyebrow">Experience</p><div>
 {role("Umee Social", "https://www.umee.social", "Backend Developer", "Oct 2026 to now", [
@@ -398,7 +400,7 @@ write("cv/index.html", cv)
 
 write("404.html", head("Not found · Zachary Kaplan", "Page not found.") + nav("") + '<section class="hero"><h1 class="page">404</h1><p class="lede muted" style="margin-top:.5em">That page doesn\'t exist.</p><div class="links"><a class="btn" href="/">Go home</a></div></section>' + foot())
 
-write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1B1A18"/><text x="32" y="43" text-anchor="middle" font-family="Century Gothic,Futura,sans-serif" font-weight="700" font-size="28" fill="#C9D9EA">ZK</text></svg>')
+write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FF2E93"/><text x="32" y="44" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="30" fill="#0A0A0A">ZK</text></svg>')
 
 # ponytail: self-check. Every internal link resolves, no private repo link, no dashes in copy.
 for f in glob.glob(os.path.join(OUT, "**/*.html"), recursive=True):
